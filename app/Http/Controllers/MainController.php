@@ -71,14 +71,14 @@ class MainController extends Controller
             $question['correct_answer'] = $this->app_data[$index]['capital'];
 
             // wrong answers
-            $other_capitals = array_column($this->app_data, 'capital');
+            $other_capitals = array_column($this->app_data, 'capital');  // cria uma lista com todas as capitais
 
             // remove correct answer
             $other_capitals = array_diff($other_capitals, [$question['correct_answer']]);
 
             // shuffle the wrong answers
             shuffle($other_capitals);
-            $question['wrong_answers'] = array_slice($other_capitals, 0, 3);
+            $question['wrong_answers'] = array_slice($other_capitals, 0, 3);   // Seleciona as 3 primeiras como alternativas erradas
 
             // store answer result
             $question['correct'] = null;
@@ -96,7 +96,7 @@ class MainController extends Controller
         $current_question = session('current_question') - 1;
 
         // prepare answers to show in view
-        $answers = $quiz[$current_question['wrong_answers']];
+        $answers = $quiz[$current_question]['wrong_answers'];
         $answers[] = $quiz[$current_question]['correct_answer'];
 
         shuffle($answers); // vai misturar as respostas para nunca a resposta correta ser a 4
