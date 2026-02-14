@@ -60,9 +60,9 @@ class MainController extends Controller
         $total_countries = count($this->app_data);
 
         // create countries index for unique questions
-        $indexes = range(0, $total_countries -1);
+        $indexes = range(0, $total_countries -1); // Ex: de 0 a 250 países
         shuffle($indexes);  // mistura toda ordem da lista 0, 1, 2 -> 3, 32, 54
-        $indexes = array_slice($indexes, 0, $total_questions);
+        $indexes = array_slice($indexes, 0, $total_questions); // Exemplo: da lista de 0 a 200 paises, ele vai pegar de 0 até o total de questões (0, 10)
 
         // create array of questions
         $question_number = 1;
@@ -110,7 +110,7 @@ class MainController extends Controller
         ]);
     }
 
-    public function answer($enc_answer)
+    public function answer($enc_answer) // está recebendo o answer passado na criação da rota? 
     {
         try {
             $answer = Crypt::decryptString($enc_answer);
@@ -148,7 +148,5 @@ class MainController extends Controller
             'currentQuestion' => $current_question,
             'totalQuestions' => session('total_questions')
         ];
-
-        
     }
 }

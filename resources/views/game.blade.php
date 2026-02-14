@@ -2,9 +2,11 @@
 
 <div class="container">
 
+    {{-- to passando para a view question os campos que estao vindo da funcao game que esta passando os dados pra ca --}}
     <x-question :country="$country" :currentQuestion="$currentQuestion" :totalQuestions="$totalQuestions"/>
         <div class="row">
             
+            {{-- mesma coisa aqui, na funcao game as respostas estao vinculadas ao compente app/Components/Answer e passando elas pra ca --}}
             @foreach ($answers as $answer)
                 <x-answer :capital="$answer" />
             @endforeach
