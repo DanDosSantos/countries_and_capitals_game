@@ -118,7 +118,7 @@ class MainController extends Controller
             return redirect()->route('game');
         }
 
-        // game logic
+        // game logic, buscar na sessão todos os dados relacionados ao jogo
         $quiz = session('quiz');
         $current_question = session('current_question') -1;
         $correct_answer = $quiz[$current_question]['correct_answer'];
@@ -148,5 +148,7 @@ class MainController extends Controller
             'currentQuestion' => $current_question,
             'totalQuestions' => session('total_questions')
         ];
+
+        return view('answer_result')->with($data);
     }
 }

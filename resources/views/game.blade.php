@@ -2,7 +2,7 @@
 
 <div class="container">
 
-    {{-- to passando para a view question os campos que estao vindo da funcao game que esta passando os dados pra ca --}}
+    {{-- to passando para a view (o componente) question os campos que estao vindo da funcao game que esta passando os dados pra ca --}}
     <x-question :country="$country" :currentQuestion="$currentQuestion" :totalQuestions="$totalQuestions"/>
         <div class="row">
             
